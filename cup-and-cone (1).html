@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cup & Cone — Portland's Best Ice Cream & Boba</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --cream:    #FBF6EE;
+  --warm:     #F5EDD8;
+  --pink:     #E8614B;
+  --teal:     #2A7F6F;
+  --gold:     #C8922A;
+  --plum:     #4A2C3A;
+  --sand:     #E2C98A;
+  --offwhite: #FAF7F2;
+  --charcoal: #231F1A;
+  --mid:      #7A6F65;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+/* NAV */
+header {
+  position: fixed; inset: 0 0 auto; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 72px; background: var(--plum);
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--sand); letter-spacing: -.5px; text-decoration: none; }
+.logo em { font-style: italic; color: var(--pink); }
+nav { display: flex; gap: 2.5rem; align-items: center; }
+nav a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .875rem; font-weight: 500; letter-spacing: .3px; transition: color .2s; }
+nav a:hover { color: var(--sand); }
+.nav-btn { background: var(--pink); color: #fff !important; padding: .5rem 1.4rem; border-radius: 2px; font-weight: 600 !important; transition: background .2s !important; }
+.nav-btn:hover { background: #c94f3a !important; }
+
+/* HERO */
+.hero { min-height: 100vh; background: var(--plum); display: grid; grid-template-columns: 1fr 1fr; padding-top: 72px; overflow: hidden; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 5rem; }
+.eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--sand); margin-bottom: 1.5rem; opacity: .7; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5.5vw, 5rem); font-weight: 900; line-height: .95; color: #fff; margin-bottom: 2rem; }
+.hero h1 span { color: var(--pink); font-style: italic; }
+.hero-desc { font-size: 1.05rem; color: rgba(255,255,255,.55); line-height: 1.8; max-width: 400px; margin-bottom: 3rem; font-weight: 300; }
+.hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.btn-fill { background: var(--pink); color: #fff; padding: .85rem 2rem; border-radius: 2px; font-weight: 600; font-size: .9rem; text-decoration: none; letter-spacing: .3px; transition: background .2s, transform .15s; display: inline-block; }
+.btn-fill:hover { background: #c94f3a; transform: translateY(-1px); }
+.btn-ghost { color: rgba(255,255,255,.6); font-size: .9rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.btn-ghost:hover { color: #fff; border-color: rgba(255,255,255,.6); }
+.hero-right { position: relative; overflow: hidden; }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; opacity: .8; transform: scale(1.03); transition: transform 10s ease; }
+.hero-right:hover img { transform: scale(1); }
+.hero-tag { position: absolute; bottom: 3rem; left: -1.5rem; background: var(--gold); color: var(--plum); padding: 1.2rem 2rem 1.2rem 3.5rem; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; font-weight: 700; border-radius: 0 2px 2px 0; white-space: nowrap; }
+
+/* TICKER */
+.ticker { background: var(--pink); overflow: hidden; padding: .65rem 0; white-space: nowrap; }
+.ticker-inner { display: inline-flex; animation: tick 30s linear infinite; }
+.ticker-inner span { font-size: .75rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,.9); padding: 0 2.5rem; }
+.ticker-inner span::after { content: ' · '; opacity: .45; }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SHARED */
+section { padding: 6rem 5rem; }
+.label { font-size: .72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--pink); margin-bottom: 1rem; display: block; }
+h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.25rem; }
+.lead { font-size: 1rem; color: var(--mid); line-height: 1.85; max-width: 560px; font-weight: 300; }
+.rule { width: 40px; height: 2px; background: var(--sand); margin: 1.75rem 0; }
+
+/* ABOUT */
+.about { background: var(--offwhite); }
+.about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 6rem; align-items: start; max-width: 1160px; margin: 0 auto; }
+.about-photos { position: relative; }
+.photo-main { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 3px; display: block; }
+.photo-inset { position: absolute; bottom: -2rem; right: -2.5rem; width: 55%; aspect-ratio: 4/3; object-fit: cover; border-radius: 3px; border: 6px solid var(--offwhite); }
+.about-content { padding-top: 1rem; }
+.philosophy-list { list-style: none; margin-top: 1.75rem; display: flex; flex-direction: column; gap: .55rem; }
+.philosophy-list li { display: flex; align-items: baseline; gap: .8rem; font-size: .93rem; color: var(--charcoal); line-height: 1.65; font-weight: 400; }
+.philosophy-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); flex-shrink: 0; margin-top: .5rem; }
+.location-pill { display: inline-flex; align-items: center; background: var(--warm); border: 1px solid var(--sand); border-radius: 2px; padding: .55rem 1rem; font-size: .83rem; font-weight: 500; color: var(--plum); margin-top: 2.5rem; }
+
+/* MENU */
+.menu-section { background: var(--charcoal); }
+.menu-section .label { color: var(--sand); opacity: .7; }
+.menu-section h2 { color: #fff; }
+.menu-section .lead { color: rgba(255,255,255,.45); }
+.menu-header { max-width: 1160px; margin: 0 auto 3rem; }
+.menu-grid { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06); border-radius: 3px; overflow: hidden; }
+.menu-item { background: rgba(255,255,255,.03); padding: 2rem 1.75rem; transition: background .25s; }
+.menu-item:hover { background: rgba(255,255,255,.07); }
+.item-num { font-family: 'Playfair Display', serif; font-size: .8rem; font-style: italic; color: rgba(255,255,255,.2); margin-bottom: .9rem; display: block; }
+.menu-item h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: .65rem; }
+.menu-item p { font-size: .87rem; color: rgba(255,255,255,.48); line-height: 1.75; font-weight: 300; }
+.item-tag { display: inline-block; margin-top: 1rem; font-size: .68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: .22rem .65rem; border-radius: 1px; }
+
+/* SIGNATURE */
+.signature { background: var(--pink); display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; overflow: hidden; }
+.sig-content { padding: 5rem; display: flex; flex-direction: column; justify-content: center; }
+.signature .label { color: rgba(255,255,255,.65); }
+.signature h2 { color: #fff; }
+.signature .lead { color: rgba(255,255,255,.72); max-width: 420px; }
+.sig-steps { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: .9rem; }
+.sig-steps li { display: flex; gap: 1rem; align-items: baseline; color: rgba(255,255,255,.82); font-size: .9rem; line-height: 1.65; font-weight: 300; }
+.sig-steps li strong { color: rgba(255,255,255,.4); font-weight: 500; font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; flex-shrink: 0; width: 22px; }
+.sig-photo { background: var(--plum); overflow: hidden; }
+.sig-photo img { width: 100%; height: 100%; object-fit: cover; opacity: .65; mix-blend-mode: luminosity; }
+
+/* FLAVORS */
+.flavors { background: var(--cream); }
+.flavors-inner { max-width: 1160px; margin: 0 auto; }
+.flavors-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1.5rem; }
+.flavors-head a { font-size: .83rem; font-weight: 600; color: var(--pink); text-decoration: none; border-bottom: 1px solid var(--pink); padding-bottom: 2px; }
+.month-banner { background: var(--warm); border: 1px solid var(--sand); border-radius: 2px; padding: 1.1rem 1.75rem; margin-bottom: 2.5rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.month-banner strong { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--plum); white-space: nowrap; }
+.month-banner p { font-size: .85rem; color: var(--mid); font-weight: 300; }
+.flavor-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+.flavor-card { background: #fff; border: 1px solid #E8E0D4; border-radius: 3px; padding: 1.4rem 1rem; text-align: center; transition: border-color .2s, transform .2s; }
+.flavor-card:hover { border-color: var(--pink); transform: translateY(-3px); }
+.fc-dot { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto .85rem; }
+.flavor-card h4 { font-family: 'DM Serif Display', serif; font-size: .92rem; color: var(--charcoal); line-height: 1.3; }
+.flavor-card span { font-size: .73rem; color: var(--mid); display: block; margin-top: .3rem; font-weight: 400; }
+
+/* BOBA */
+.boba { background: var(--teal); }
+.boba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1160px; margin: 0 auto; }
+.boba .label { color: rgba(255,255,255,.55); }
+.boba h2 { color: #fff; }
+.boba .lead { color: rgba(255,255,255,.65); }
+.boba-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.boba-fact { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.12); border-radius: 3px; padding: 1.2rem; }
+.boba-fact strong { font-size: .68rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.45); display: block; margin-bottom: .4rem; }
+.boba-fact p { font-size: .88rem; color: rgba(255,255,255,.85); line-height: 1.6; font-weight: 300; }
+.boba-photo { border-radius: 3px; overflow: hidden; aspect-ratio: 4/5; }
+.boba-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* CATERING */
+.catering { background: var(--warm); }
+.catering-inner { max-width: 1160px; margin: 0 auto; }
+.catering-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+.catering-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.cat-card { background: #fff; border-radius: 3px; padding: 1.6rem; border: 1px solid #DDD3C0; }
+.cat-card h4 { font-family: 'DM Serif Display', serif; font-size: 1rem; margin-bottom: .5rem; color: var(--charcoal); }
+.cat-card p { font-size: .85rem; color: var(--mid); line-height: 1.7; font-weight: 300; }
+.catering-cta { background: var(--plum); border-radius: 3px; padding: 2.5rem; }
+.catering-cta h3 { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: #fff; margin-bottom: .8rem; line-height: 1.3; }
+.catering-cta p { font-size: .88rem; color: rgba(255,255,255,.55); margin-bottom: 1.75rem; line-height: 1.8; font-weight: 300; }
+.catering-cta a { display: inline-block; background: var(--sand); color: var(--plum); padding: .8rem 1.75rem; border-radius: 2px; font-weight: 600; font-size: .87rem; text-decoration: none; letter-spacing: .3px; transition: background .2s; }
+.catering-cta a:hover { background: #d4aa70; }
+
+/* PHILANTHROPY */
+.philanthropy { background: var(--offwhite); }
+.phil-inner { max-width: 1160px; margin: 0 auto; }
+.phil-box { background: var(--plum); border-radius: 3px; padding: 4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+.phil-box h3 { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: var(--sand); margin-bottom: 1.2rem; line-height: 1.15; }
+.phil-box p { font-size: .93rem; color: rgba(255,255,255,.55); line-height: 1.85; font-weight: 300; }
+.phil-box a { display: inline-block; margin-top: 2rem; color: var(--pink); font-weight: 600; font-size: .87rem; text-decoration: none; border-bottom: 1px solid var(--pink); padding-bottom: 2px; }
+.phil-stat { text-align: center; }
+.phil-big { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--sand); line-height: 1; display: block; font-style: italic; margin-bottom: .75rem; }
+.phil-desc { font-size: .88rem; color: rgba(255,255,255,.4); line-height: 1.7; font-weight: 300; }
+
+/* VISIT */
+.visit { background: var(--charcoal); }
+.visit-head { max-width: 1160px; margin: 0 auto; }
+.visit .label { color: var(--sand); opacity: .6; }
+.visit h2 { color: #fff; }
+.visit .lead { color: rgba(255,255,255,.4); }
+.visit-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06); border-radius: 3px; overflow: hidden; max-width: 1160px; margin: 3rem auto 0; }
+.visit-pane { background: rgba(255,255,255,.03); padding: 2.5rem; }
+.visit-pane h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--sand); margin-bottom: 1.5rem; }
+.address { font-size: .9rem; color: rgba(255,255,255,.55); line-height: 2.1; font-weight: 300; }
+.hours-table { width: 100%; border-collapse: collapse; }
+.hours-table td { padding: .4rem 0; font-size: .84rem; color: rgba(255,255,255,.5); border-bottom: 1px solid rgba(255,255,255,.04); font-weight: 300; }
+.hours-table td:last-child { text-align: right; }
+.hours-table tr.highlight td { color: rgba(255,255,255,.9); }
+.hours-table tr.highlight td:first-child { color: var(--sand); font-weight: 500; }
+.contact-list { display: flex; flex-direction: column; gap: 1rem; }
+.contact-list a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .87rem; display: flex; align-items: center; gap: .75rem; transition: color .2s; font-weight: 300; }
+.contact-list a:hover { color: rgba(255,255,255,.9); }
+.c-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--pink); flex-shrink: 0; }
+
+/* NEWSLETTER */
+.newsletter { background: var(--pink); padding: 4.5rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.newsletter h2 { color: #fff; font-size: 2.1rem; max-width: 360px; }
+.newsletter p { color: rgba(255,255,255,.7); font-size: .92rem; margin-top: .7rem; font-weight: 300; }
+.nl-form { display: flex; gap: .75rem; }
+.nl-form input { flex: 1; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 2px; padding: .85rem 1.25rem; font-size: .9rem; color: #fff; font-family: 'DM Sans', sans-serif; outline: none; transition: border-color .2s; }
+.nl-form input::placeholder { color: rgba(255,255,255,.45); }
+.nl-form input:focus { border-color: rgba(255,255,255,.65); }
+.nl-form button { background: var(--plum); color: var(--sand); border: none; padding: .85rem 1.75rem; border-radius: 2px; font-size: .87rem; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; transition: background .2s; }
+.nl-form button:hover { background: #3a2030; }
+.nl-note { font-size: .77rem; color: rgba(255,255,255,.45); margin-top: .75rem; }
+
+/* FOOTER */
+footer { background: var(--plum); padding: 2.5rem 5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 900; color: var(--sand); }
+.footer-logo em { font-style: italic; color: var(--pink); }
+.footer-links { display: flex; gap: 2rem; }
+.footer-links a { font-size: .8rem; color: rgba(255,255,255,.38); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: rgba(255,255,255,.8); }
+.footer-copy { font-size: .77rem; color: rgba(255,255,255,.25); }
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  section { padding: 4rem 2.5rem; }
+  header { padding: 0 2rem; }
+  nav { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 55vw; }
+  .hero-left { padding: 3rem 2.5rem; }
+  .about-grid, .boba-grid, .catering-grid, .phil-box, .newsletter { grid-template-columns: 1fr; gap: 3rem; }
+  .signature { grid-template-columns: 1fr; }
+  .sig-photo { height: 320px; }
+  .flavor-grid { grid-template-columns: repeat(3, 1fr); }
+  .menu-grid { grid-template-columns: 1fr 1fr; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .photo-inset { display: none; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="logo">Cup <em>&</em> Cone</a>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#flavors">Flavors</a>
+    <a href="#boba">Boba</a>
+    <a href="#about">Our Story</a>
+    <a href="#catering">Catering</a>
+    <a href="tel:+15036900919" class="nav-btn">Call to Order</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="eyebrow">Bethany Village &nbsp;·&nbsp; Portland, Oregon</p>
+    <h1>Ice cream that<br>tastes like<br><span>somewhere</span><br>beautiful.</h1>
+    <p class="hero-desc">Inspired by the flavors of the world. Made with all-natural ingredients. Served with a whole lot of heart in the Pacific Northwest.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-fill">See the Full Menu</a>
+      <a href="#about" class="btn-ghost">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.squarespace-cdn.com/content/v1/64418bbac2f8002f298aaf9a/b9ab287c-e6d1-4901-8b23-7045770725e4/IMG_1927.jpg" alt="Cup & Cone ice cream scoops" loading="eager">
+    <div class="hero-tag">Inspired globally, served locally.</div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Ice Cream</span><span>Better Boba</span><span>Grilled Freeze</span><span>Custom Cakes</span>
+    <span>All-Natural Always</span><span>Global Flavors</span><span>Milkshakes</span><span>Boba Floats</span>
+    <span>Premium Cones</span><span>Catering Available</span><span>Bethany Village PDX</span>
+    <span>Ice Cream</span><span>Better Boba</span><span>Grilled Freeze</span><span>Custom Cakes</span>
+    <span>All-Natural Always</span><span>Global Flavors</span><span>Milkshakes</span><span>Boba Floats</span>
+    <span>Premium Cones</span><span>Catering Available</span><span>Bethany Village PDX</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-photos">
+      <img class="photo-main" src="https://images.squarespace-cdn.com/content/v1/64418bbac2f8002f298aaf9a/20ca3c62-d90e-41b1-83c7-759485016f3d/Cup%26Cone_portland.jpg" alt="Cup & Cone shop" loading="lazy">
+      <img class="photo-inset" src="https://images.squarespace-cdn.com/content/v1/64418bbac2f8002f298aaf9a/0e68eabd-8673-4dbe-9b69-946ecdf923c2/Cup%40Cone-25.jpg" alt="Happy customers at Cup & Cone" loading="lazy">
+    </div>
+    <div class="about-content">
+      <span class="label">Our Story</span>
+      <h2>Born from a love of travel and family.</h2>
+      <div class="rule"></div>
+      <p class="lead">For the Sodha family, international travel is a way of life. Parth, born and raised in Delhi, and Allison, an author and South Asia travel specialist, have explored the world alongside their three children. Cup &amp; Cone is the edible result &mdash; a shop where those adventures come home to Portland.</p>
+      <ul class="philosophy-list">
+        <li>Natural, small-batch, without artificial ingredients</li>
+        <li>Inspired globally, served locally</li>
+        <li>Made ethically and honestly</li>
+        <li>Serve goodness, spread kindness</li>
+      </ul>
+      <div class="location-pill">15320 NW Central Drive, Suite D3 &nbsp;&nbsp;|&nbsp;&nbsp; Bethany Village, Portland OR</div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <span class="label">What We Make</span>
+    <h2>The full menu.</h2>
+    <p class="lead">Every item made without powders, artificial flavors, or shortcuts. Good ingredients, honestly prepared.</p>
+    <div class="rule" style="background:rgba(255,255,255,.15);"></div>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <span class="item-num">01</span>
+      <h3>Ice Cream</h3>
+      <p>Small-batch scoops with rotating global flavors. Always natural, always made in-house. Check the flavor board for what's on today.</p>
+      <span class="item-tag" style="background:rgba(226,201,138,.12);color:var(--sand);">Rotating Flavors</span>
+    </div>
+    <div class="menu-item">
+      <span class="item-num">02</span>
+      <h3>The Grilled Freeze</h3>
+      <p>Our signature creation. A locally made all-natural donut shell, packed with your choice of ice cream, grilled until warm, and finished with organic hot fudge or caramel.</p>
+      <span class="item-tag" style="background:rgba(232,97,75,.18);color:#E8A090;">Signature Item</span>
+    </div>
+    <div class="menu-item">
+      <span class="item-num">03</span>
+      <h3>Better Boba</h3>
+      <p>Brewed fresh from real tea leaves. Featuring Better Boba &mdash; the world's only all-natural tapioca pearls. No powders. No artificial anything.</p>
+      <span class="item-tag" style="background:rgba(42,127,111,.2);color:#7ECFC4;">World First</span>
+    </div>
+    <div class="menu-item">
+      <span class="item-num">04</span>
+      <h3>Shakes &amp; Floats</h3>
+      <p>Triple-scoop milkshakes and boba floats topped with whipped cream. Finished with organic hot fudge or organic caramel.</p>
+      <span class="item-tag" style="background:rgba(226,201,138,.12);color:var(--sand);">Triple Scoop</span>
+    </div>
+    <div class="menu-item">
+      <span class="item-num">05</span>
+      <h3>Custom Ice Cream Cakes</h3>
+      <p>Made to order for birthdays, celebrations, and anything worth marking. Custom flavors available &mdash; just ask.</p>
+      <span class="item-tag" style="background:rgba(200,146,42,.15);color:#C8922A;">Order Ahead</span>
+    </div>
+    <div class="menu-item">
+      <span class="item-num">06</span>
+      <h3>Premium Cones</h3>
+      <p>Original, vegan, and gluten-free cones. Because everyone deserves the full experience.</p>
+      <span class="item-tag" style="background:rgba(42,127,111,.2);color:#7ECFC4;">Vegan &amp; GF Options</span>
+    </div>
+  </div>
+</section>
+
+<section class="signature" id="grilled-freeze">
+  <div class="sig-content">
+    <span class="label">The Signature</span>
+    <h2>The Grilled Freeze.</h2>
+    <p class="lead">You won't find this anywhere else. Built around an all-natural donut shell made locally, exclusively for us.</p>
+    <ol class="sig-steps">
+      <li><strong>01</strong>Start with our locally made all-natural donut shell &mdash; crafted exclusively for Cup &amp; Cone.</li>
+      <li><strong>02</strong>Choose any flavor of ice cream and stuff it inside.</li>
+      <li><strong>03</strong>The whole thing gets lightly grilled and resealed &mdash; warm outside, cold inside.</li>
+      <li><strong>04</strong>Finished with powdered sugar, organic hot fudge, or organic caramel.</li>
+    </ol>
+  </div>
+  <div class="sig-photo">
+    <img src="https://images.squarespace-cdn.com/content/v1/64418bbac2f8002f298aaf9a/265688f7-d813-4ebd-b431-6e092482b585/C%26C1.jpg" alt="The Grilled Freeze" loading="lazy">
+  </div>
+</section>
+
+<section class="flavors" id="flavors">
+  <div class="flavors-inner">
+    <div class="flavors-head">
+      <div>
+        <span class="label">Flavor Board</span>
+        <h2>June: Destination Italy.</h2>
+      </div>
+      <a href="https://www.instagram.com/cupandconepdx" target="_blank">Follow for updates</a>
+    </div>
+    <div class="month-banner">
+      <strong>June 2025 &mdash; Italian Collection</strong>
+      <p>Our monthly destination series takes us to Italy this month. Flavors rotate &mdash; follow us on Instagram for the live board.</p>
+    </div>
+    <div class="flavor-grid">
+      <div class="flavor-card"><div class="fc-dot" style="background:#8B6355;"></div><h4>Tiramisu</h4><span>Italy &mdash; June</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#5A9A78;"></div><h4>Mint Stracciatella</h4><span>Italy &mdash; June</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#E8D48A;"></div><h4>Lemon Olive Oil</h4><span>Italy &mdash; June</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#8F9B6A;"></div><h4>Pistachio</h4><span>Italy &mdash; June</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#6B3D2A;"></div><h4>Nutella</h4><span>Italy &mdash; June</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#E07A5F;"></div><h4>Strawberry Shortcake</h4><span>House Classic</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#F5A623;"></div><h4>Mango Coconut</h4><span>House Classic</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#9B59B6;"></div><h4>Lavender Honey</h4><span>Pacific Northwest</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#C0392B;"></div><h4>Ube</h4><span>Philippines</span></div>
+      <div class="flavor-card"><div class="fc-dot" style="background:#2E86AB;"></div><h4>Black Sesame</h4><span>Japan</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="boba" id="boba">
+  <div class="boba-grid">
+    <div>
+      <span class="label">Better Boba</span>
+      <h2>The world's only all&#8209;natural tapioca pearls.</h2>
+      <div class="rule" style="background:rgba(255,255,255,.25);"></div>
+      <p class="lead">We proudly serve Better Boba &mdash; the first and only brand of fully all-natural tapioca pearls on earth. Every cup is brewed fresh from real tea leaves. No powders. No artificial flavors. Ever.</p>
+      <div class="boba-facts">
+        <div class="boba-fact"><strong>No Powders</strong><p>Brewed fresh from whole tea leaves, every day.</p></div>
+        <div class="boba-fact"><strong>World First</strong><p>Better Boba is the only all-natural pearl on the market.</p></div>
+        <div class="boba-fact"><strong>No Artificial</strong><p>Same clean standard as our ice cream. Always.</p></div>
+        <div class="boba-fact"><strong>Floats Too</strong><p>Try a boba float &mdash; boba tea meets a full ice cream scoop.</p></div>
+      </div>
+    </div>
+    <div class="boba-photo">
+      <img src="https://images.squarespace-cdn.com/content/v1/64418bbac2f8002f298aaf9a/1690958989639-D15F465BNC2N9B7K6GMK/Boba+Trios_0001_Original.jpeg" alt="Three boba teas from Cup & Cone" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="catering" id="catering">
+  <div class="catering-inner">
+    <span class="label">Catering</span>
+    <h2>We come to you.</h2>
+    <p class="lead">Weddings, birthdays, corporate events, school fairs. We bring the same all-natural quality to your event, with custom flavors available.</p>
+    <div class="catering-grid">
+      <div class="catering-cards">
+        <div class="cat-card"><h4>Weddings</h4><p>A sweet, memorable dessert experience. Custom flavors to match your palette and your day.</p></div>
+        <div class="cat-card"><h4>Birthday Parties</h4><p>Ice cream bars, custom cakes, or a full setup. We make any birthday feel special.</p></div>
+        <div class="cat-card"><h4>Corporate Events</h4><p>Treat your team or impress clients with something genuinely delicious and thoughtfully made.</p></div>
+        <div class="cat-card"><h4>Community Gatherings</h4><p>School fairs, block parties, festivals. We love being part of the neighborhoods we serve.</p></div>
+      </div>
+      <div class="catering-cta">
+        <h3>Ready to bring Cup &amp; Cone to your event?</h3>
+        <p>Reach out and we'll work through the details together &mdash; flavors, quantities, logistics. Every event is a little different and we love that.</p>
+        <a href="mailto:hello@cupandconepdx.com">Get in Touch About Catering</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philanthropy" id="philanthropy">
+  <div class="phil-inner">
+    <span class="label">Giving Back</span>
+    <h2>Nice Cream.</h2>
+    <p class="lead">Kindness + Sweetness = (N)ice Cream. We believe the best businesses make their communities better.</p>
+    <div class="phil-box">
+      <div>
+        <h3>Serve goodness. Spread kindness.</h3>
+        <p>Through our Nice Cream philanthropy initiative, Cup &amp; Cone partners with local organizations to use the joy of ice cream as a vehicle for positive change in Portland. Community is the ingredient that makes everything taste better.</p>
+        <a href="https://www.cupandconepdx.com/nice-cream" target="_blank">Learn about Nice Cream &rarr;</a>
+      </div>
+      <div class="phil-stat">
+        <span class="phil-big">PDX</span>
+        <p class="phil-desc">Rooted in Portland. Committed to giving back to the community that makes us possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="info">
+  <div class="visit-head">
+    <span class="label">Come Visit</span>
+    <h2>Find us in Bethany Village.</h2>
+    <p class="lead">Nine miles west of downtown Portland, in a neighborhood built for families of all generations.</p>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-pane">
+      <h3>Location</h3>
+      <p class="address">Cup &amp; Cone<br>15320 NW Central Drive, Suite D3<br>Portland, OR 97229<br><br>Bethany Village &mdash; 9 miles west of downtown Portland</p>
+    </div>
+    <div class="visit-pane">
+      <h3>Summer Hours</h3>
+      <table class="hours-table">
+        <tr><td>Monday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr><td>Tuesday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr><td>Wednesday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr><td>Thursday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr><td>Friday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr class="highlight"><td>Saturday</td><td>12 &ndash; 8 pm</td></tr>
+        <tr><td>Sunday</td><td>12 &ndash; 6 pm</td></tr>
+      </table>
+    </div>
+    <div class="visit-pane">
+      <h3>Contact &amp; Social</h3>
+      <div class="contact-list">
+        <a href="tel:+15036900919"><span class="c-dot"></span>(503) 690-0919</a>
+        <a href="mailto:hello@cupandconepdx.com"><span class="c-dot"></span>hello@cupandconepdx.com</a>
+        <a href="https://www.instagram.com/cupandconepdx" target="_blank"><span class="c-dot"></span>@cupandconepdx on Instagram</a>
+        <a href="https://www.facebook.com/cupandconepdx" target="_blank"><span class="c-dot"></span>Cup &amp; Cone on Facebook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="newsletter">
+  <div>
+    <h2>Get a free scoop.</h2>
+    <p>Sign up and we'll send a free scoop coupon plus seasonal flavor announcements and event invites.</p>
+  </div>
+  <div>
+    <div class="nl-form">
+      <input type="email" placeholder="Your email address">
+      <button type="button">Subscribe</button>
+    </div>
+    <p class="nl-note">We respect your privacy. No spam &mdash; just the good stuff.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Cup <em>&</em> Cone</div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#boba">Better Boba</a>
+    <a href="#about">Our Story</a>
+    <a href="#catering">Catering</a>
+    <a href="#philanthropy">Give Back</a>
+    <a href="#info">Visit</a>
+  </div>
+  <div class="footer-copy">&copy; 2025 Cup &amp; Cone PDX &nbsp;&middot;&nbsp; Made with love in Portland, Oregon</div>
+</footer>
+
+</body>
+</html>
